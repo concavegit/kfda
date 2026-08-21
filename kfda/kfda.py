@@ -76,6 +76,8 @@ class Kfda(BaseEstimator, ClassifierMixin, TransformerMixin):
         y : array, shape = [n_samples]
             Target values (integers)
         """
+        if isinstance(X, np.matrix):
+            X = np.asarray(X)
         X, y = check_X_y(X, y)
         self.classes_ = unique_labels(y)
         if self.n_components > self.classes_.size - 1:
@@ -122,6 +124,8 @@ class Kfda(BaseEstimator, ClassifierMixin, TransformerMixin):
             projected onto the fisher directions.
         """
         check_is_fitted(self)
+        if isinstance(X, np.matrix):
+            X = np.asarray(X)
         return pairwise_kernels(
             X, self.X_, metric=self.kernel, **self.kwds
         ) @ self.weights_
@@ -140,6 +144,8 @@ class Kfda(BaseEstimator, ClassifierMixin, TransformerMixin):
         C : ndarray of shape (n_samples,)
         """
         check_is_fitted(self)
+        if isinstance(X, np.matrix):
+            X = np.asarray(X)
 
         X = check_array(X)
 
@@ -158,6 +164,8 @@ class Kfda(BaseEstimator, ClassifierMixin, TransformerMixin):
             Target values (integers)
         """
         check_is_fitted(self)
+        if isinstance(X, np.matrix):
+            X = np.asarray(X)
         X, y = check_X_y(X, y)
 
         new_classes = np.unique(y)
